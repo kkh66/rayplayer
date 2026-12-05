@@ -9,6 +9,9 @@ on:
 jobs:
   apk:
     runs-on: ubuntu-latest
+    env:
+      # AGP looks for debug.keystore here; the runner may point it elsewhere
+      ANDROID_USER_HOME: /home/runner/.android
     steps:
       - uses: actions/checkout@v7
 
@@ -33,6 +36,8 @@ jobs:
           if [ -n "$DEBUG_KEYSTORE" ]; then
             mkdir -p ~/.android
             echo "$DEBUG_KEYSTORE" | base64 -d > ~/.android/debug.keystore
+            # fingerprint only, to compare with the installed app
+            keytool -list -v -keystore ~/.android/debug.keystore -storepass android | grep SHA256
           else
             echo "::warning::DEBUG_KEYSTORE 未配置，APK 用临时密钥签名"
           fi
