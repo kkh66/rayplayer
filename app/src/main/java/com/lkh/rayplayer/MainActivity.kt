@@ -1,20 +1,22 @@
 package com.lkh.rayplayer
 
 import android.content.Intent
+import android.graphics.Color as AndroidColor
 import android.os.Bundle
 import android.view.KeyEvent
 import androidx.activity.ComponentActivity
+import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import androidx.compose.material3.darkColorScheme
 import androidx.compose.ui.Modifier
 import com.lkh.rayplayer.player.PlayerController
 import com.lkh.rayplayer.ui.LibraryScreen
 import com.lkh.rayplayer.ui.PlayerScreen
+import com.lkh.rayplayer.ui.RayColors
+import com.lkh.rayplayer.ui.RayPlayerTheme
 
 /**
  * The tablet's own screen is only a control panel (operated through scrcpy with mouse and keyboard);
@@ -25,11 +27,14 @@ class MainActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
+        enableEdgeToEdge(
+            statusBarStyle = SystemBarStyle.dark(AndroidColor.TRANSPARENT),
+            navigationBarStyle = SystemBarStyle.dark(AndroidColor.TRANSPARENT),
+        )
         controller = PlayerController(this)
         setContent {
-            MaterialTheme(colorScheme = darkColorScheme()) {
-                Surface(Modifier.fillMaxSize()) {
+            RayPlayerTheme {
+                Surface(Modifier.fillMaxSize(), color = RayColors.Background) {
                     if (controller.current == null) {
                         LibraryScreen(controller, Modifier.safeDrawingPadding())
                     } else {
